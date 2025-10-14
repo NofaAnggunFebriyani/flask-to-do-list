@@ -9,14 +9,16 @@
     Pip list digunakan untuk mengetahui apa saja modul yang sudah diinstall
 4. Membuat file Requirements.txt dengan 'pip freeze > requirements.txt
     Mari membuat flask yang paling sederhana yaitu dengan menampilkan hello world
-5. Buat file 'app.py'
-    isi dengan kode berikut 
-    'from flask import Flask'
-    'from flask_scss import Scss'
-    'from flask_sqlalchemy import SQLAlchemy'
-    Saas atau Scss dapat didapatkan juga melalui menu extentions di visual studio code dan ketikan saas pada kolom pencarian 
+5. Buat file 'app.py' isi dengan kode berikut
+``` 
+    from flask import Flask
+    from flask_scss import Scss
+    from flask_sqlalchemy import SQLAlchemy
+```
+Saas atau Scss dapat didapatkan juga melalui menu extentions di visual studio code dan ketikan saas pada kolom pencarian 
 
-    lanjutkan dengan isi dari file app.py:
+lanjutkan dengan isi dari file app.py:
+```
     # my app
     app = Flask(__name__)
 
@@ -26,13 +28,13 @@
 
     if __name__ in '__main__':
         app.run(debug=True)
-
-    ketika user mengunjungi index(ini seperti beranda) disini saya hanya menulis / maka web akan menampilkan 'Testing 123' dan dibawahnya ada debugger
-    untuk  menjalankannya ketik 'flask run' kemudian buka web browser, ketikkan 'localhost:5000', dan web browser akan menampilkan 'Testing 123'
-    Flask digunakan seperti hub yaitu manajer untuk semua rute ke semua halaman yang berbeda
-6. Buat folder dengan nama templates, folder ini akan menampung setiap halaman web individual di situs web
-7. Buat folder bernama static, dan static akan menampung file css atau JavaScript 
-8. Buat file index.html di dalam folder templates untuk sedikit mewarnai halaman index, isi dengan kode berikut:
+```
+ketika user mengunjungi index(ini seperti beranda) disini saya hanya menulis / maka web akan menampilkan 'Testing 123' dan dibawahnya ada debugger
+ untuk  menjalankannya ketik 'flask run' kemudian buka web browser, ketikkan 'localhost:5000', dan web browser akan menampilkan 'Testing 123'
+Flask digunakan seperti hub yaitu manajer untuk semua rute ke semua halaman yang berbeda
+7. Buat folder dengan nama templates, folder ini akan menampung setiap halaman web individual di situs web
+8. Buat folder bernama static, dan static akan menampung file css atau JavaScript 
+9. Buat file index.html di dalam folder templates untuk sedikit mewarnai halaman index, isi dengan kode berikut:
 ```
     <!DOCTYPE html>
     <html lang="en">
@@ -49,8 +51,9 @@
         </p>
     </body>
     </html>
+```
 10. Kembali ke file app.py pada baris from flask import Flask tambahkan render_template, dan isi dari fungsi index() diganti menjadi render_template(index.html). sehingga kode di app.py menjadi:
-
+```
     from flask import Flask, render_template
     from flask_scss import Scss
     from flask_sqlalchemy import SQLAlchemy
@@ -68,15 +71,19 @@
 ```
 
 11. Untuk menggunakan saas dari vscode, caranya bisa klik watch saas di bagian bawah terminal
-12. Buat file styles.css di dalam folder static, kemudian isi dengan kode berikut: 
+12. Buat file styles.css di dalam folder static, kemudian isi dengan kode berikut:
+```
     body{
         background-color: wheat;
     }
-13. Untuk menautkan file css dan file html menggunakan jinja maka pada link yang tadinya di file index.html adalah
+```
+14. Untuk menautkan file css dan file html menggunakan jinja maka pada link yang tadinya di file index.html adalah
+```
     <link rel="stylesheet" href="static/style.css">
     menjadi 
     <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
-14. kembali ke file index.html, ubah isi dari bagian body menjadi
+```
+16. kembali ke file index.html, ubah isi dari bagian body menjadi
 ```
     <body>
         <div class="content">
@@ -101,14 +108,16 @@
     </body>
 ```
 16. Disini akan dibuat seperti inheritance jinja dengan menggunakan {%%}
-17. Buat file base.html di folder templates, kemudian buat struktur file html dengan menulis ! kemudian tekan tab, jangan lupa tautkan file cssnya seperti yang sudah ditulis di atas menggunakan tanda {}. di bawah kode tautan tuliskan kode inheritance jinja sebagai berikut 
+17. Buat file base.html di folder templates, kemudian buat struktur file html dengan menulis ! kemudian tekan tab, jangan lupa tautkan file cssnya seperti yang sudah ditulis di atas menggunakan tanda {}. di bawah kode tautan tuliskan kode inheritance jinja sebagai berikut
+```
     {% block head %}
     {% endblock %}
 kemudian di bagian body juga sama, ketikan kode untuk inheritance sbb;
     {% block body %}
     {% endblock % }
-
-18. Kemudian untuk mewariskan kode yang sudah ada di file base.html ke index.html cukup copy paste kode
+```
+19. Kemudian untuk mewariskan kode yang sudah ada di file base.html ke index.html cukup copy paste kode
+```
     {% extends 'base.html' %}
     
     {% block head %}
@@ -121,20 +130,23 @@ kemudian di bagian body juga sama, ketikan kode untuk inheritance sbb;
     <!-- kode lain yang diinginkan bisa dituliskan dalam bagian ini  -->
 
     {% endblock % }
-
-19. Pergi ke file app.py tambahkan kode 
+```
+21. Pergi ke file app.py tambahkan kode
+```
     ....
     app = Flask(__name__)
     Scss(app)
     ...
-
-20. Melakukan konfigurasi SQLAlchemy, pergi ke file app.py
+```
+23. Melakukan konfigurasi SQLAlchemy, pergi ke file app.py
+```
     ...
     Scss(app)
     app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///database.db" <!-- nama database bisa di sesuaikan -->
     db = SQLAlchemy(app)
-
-21. Selanjutnya adalah membuat model
+```
+25. Selanjutnya adalah membuat model
+```
     ...
     db = SQLAlchemy(app)
 
@@ -147,19 +159,20 @@ kemudian di bagian body juga sama, ketikan kode untuk inheritance sbb;
         def __repr__(self):
             return f'Task {self.id}'
 
-
+```
 19. Tmabahkan juga kode berikut pada file yang sama 
-
+```
     ....
     if __name__ == '__main__':
         with app.app_context():
             db.create_all()
 
         app.run(debug=True)
-
+```
 Seluruh kode dalam poin 19 ini mempunyai maksud : 'kalau file ini dijalankan langsung, maka buat tabel-tabel database, lalu jalankan server Flask dengan mode debug'
 
-20. code Route ke home page menjadi seperti ini 
+20. code Route ke home page menjadi seperti ini
+```
 @app.route('/', methods=['POST','GET'])
 def index():
     # add a task
@@ -179,8 +192,8 @@ def index():
         tasks = MyTask.query.order_by(MyTask.created).all()
         return render_template('index.html', tasks=tasks)
 
-
-21. file: templates/index.html class content
+```
+22. file: templates/index.html class content
 ```
 <!-- Sebelum  -->
         <div class="content">
@@ -239,7 +252,8 @@ def index():
         </div>
 ```
 22. file app.py
-Menambahkan fitur delete 
+Menambahkan fitur delete
+```
     @app.route('/delete/<int:id>')
     def delete(id:int):
         delete_task = MyTask.query.get_or_404(id)
@@ -249,10 +263,11 @@ Menambahkan fitur delete
             return redirect('/')
         except Exception as e : 
             return f'ERROR:{e}'
+```
 
-
-23. file app.py
+24. file app.py
 Menambahkan fitur edit
+```
     @app.route('/edit/<int:id>', methods=['GET', 'POST'])
     def edit(id:int):
         task = MyTask.query.get_or_404(id)
@@ -265,7 +280,8 @@ Menambahkan fitur edit
                 return f'ERROR:{e}'
         else:
             return render_template('edit.html',task=task)
-24. Buat file edit.html di folder templates
+```
+26. Buat file edit.html di folder templates
 isi dengan code :
 ```
     {% extends 'base.html' %}
@@ -289,36 +305,37 @@ isi dengan code :
 ```
 26. Gunakan Saas untuk mempercantik halaman website
 27. Untuk mendeploy aplikasi, pergi ke file app.py ubah kode 
-
+```
     ....
     if __name__ == '__main__':
         with app.app_context():
             db.create_all()
 
         app.run(debug=True)
-
-    menjadi 
+```
+menjadi 
+```
     ...
     if __name__ == '__main__':
     app.run(debug=True)
-
-
-    kemudian lakukan perubahan juga pada SQLAlchemy
+```
+kemudian lakukan perubahan juga pada SQLAlchemy
+```
     ...
     app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///database.db"
     <!-- tambahkan kode ini  -->
     app.config['SQLALCHEMY_TRACK_MODIFICATION'] = False
     <!--  -->
     db = SQLAlchemy(app)
-
-    Terkahir pada class MyTask, tamabahkan juga code 
-
+```
+Terkahir pada class MyTask, tamabahkan juga code 
+```
     class MyTask(db.Model):
         .....
     
     with app.app_context():
         db.create_all()
-
+```
 28. Upload folder proyek ini ke github dengan cara
  - install git pada folder proyek : git init
  - tambahkan semua file ke git : git add .
