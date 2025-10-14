@@ -17,7 +17,7 @@
 ```
 Saas atau Scss dapat didapatkan juga melalui menu extentions di visual studio code dan ketikan saas pada kolom pencarian 
 
-lanjutkan dengan isi dari file app.py:
+6. lanjutkan dengan isi dari file app.py:
 ```
     # my app
     app = Flask(__name__)
@@ -32,8 +32,9 @@ lanjutkan dengan isi dari file app.py:
 ketika user mengunjungi index(ini seperti beranda) disini saya hanya menulis / maka web akan menampilkan 'Testing 123' dan dibawahnya ada debugger
  untuk  menjalankannya ketik 'flask run' kemudian buka web browser, ketikkan 'localhost:5000', dan web browser akan menampilkan 'Testing 123'
 Flask digunakan seperti hub yaitu manajer untuk semua rute ke semua halaman yang berbeda
+
 7. Buat folder dengan nama templates, folder ini akan menampung setiap halaman web individual di situs web
-8. Buat folder bernama static, dan static akan menampung file css atau JavaScript 
+8. Buat folder bernama static, dan static akan menampung file css atau JavaScript
 9. Buat file index.html di dalam folder templates untuk sedikit mewarnai halaman index, isi dengan kode berikut:
 ```
     <!DOCTYPE html>
