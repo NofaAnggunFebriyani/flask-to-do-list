@@ -33,6 +33,7 @@
 6. Buat folder dengan nama templates, folder ini akan menampung setiap halaman web individual di situs web
 7. Buat folder bernama static, dan static akan menampung file css atau JavaScript 
 8. Buat file index.html di dalam folder templates untuk sedikit mewarnai halaman index, isi dengan kode berikut:
+```
     <!DOCTYPE html>
     <html lang="en">
     <head>
@@ -48,7 +49,7 @@
         </p>
     </body>
     </html>
-9. Kembali ke file app.py pada baris from flask import Flask tambahkan render_template, dan isi dari fungsi index() diganti menjadi render_template(index.html). sehingga kode di app.py menjadi:
+10. Kembali ke file app.py pada baris from flask import Flask tambahkan render_template, dan isi dari fungsi index() diganti menjadi render_template(index.html). sehingga kode di app.py menjadi:
 
     from flask import Flask, render_template
     from flask_scss import Scss
@@ -64,17 +65,19 @@
 
     if __name__ in '__main__':
         app.run(debug=True)
+```
 
-10. Untuk menggunakan saas dari vscode, caranya bisa klik watch saas di bagian bawah terminal
-11. Buat file styles.css di dalam folder static, kemudian isi dengan kode berikut: 
+11. Untuk menggunakan saas dari vscode, caranya bisa klik watch saas di bagian bawah terminal
+12. Buat file styles.css di dalam folder static, kemudian isi dengan kode berikut: 
     body{
         background-color: wheat;
     }
-12. Untuk menautkan file css dan file html menggunakan jinja maka pada link yang tadinya di file index.html adalah
+13. Untuk menautkan file css dan file html menggunakan jinja maka pada link yang tadinya di file index.html adalah
     <link rel="stylesheet" href="static/style.css">
     menjadi 
     <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
-13. kembali ke file index.html, ubah isi dari bagian body menjadi 
+14. kembali ke file index.html, ubah isi dari bagian body menjadi
+```
     <body>
         <div class="content">
             <h1>Task Smash 2.0</h1>
@@ -96,15 +99,16 @@
             </form>
         </div>
     </body>
-14. Disini akan dibuat seperti inheritance jinja dengan menggunakan {%%}
-15. Buat file base.html di folder templates, kemudian buat struktur file html dengan menulis ! kemudian tekan tab, jangan lupa tautkan file cssnya seperti yang sudah ditulis di atas menggunakan tanda {}. di bawah kode tautan tuliskan kode inheritance jinja sebagai berikut 
+```
+16. Disini akan dibuat seperti inheritance jinja dengan menggunakan {%%}
+17. Buat file base.html di folder templates, kemudian buat struktur file html dengan menulis ! kemudian tekan tab, jangan lupa tautkan file cssnya seperti yang sudah ditulis di atas menggunakan tanda {}. di bawah kode tautan tuliskan kode inheritance jinja sebagai berikut 
     {% block head %}
     {% endblock %}
 kemudian di bagian body juga sama, ketikan kode untuk inheritance sbb;
     {% block body %}
     {% endblock % }
 
-16. Kemudian untuk mewariskan kode yang sudah ada di file base.html ke index.html cukup copy paste kode
+18. Kemudian untuk mewariskan kode yang sudah ada di file base.html ke index.html cukup copy paste kode
     {% extends 'base.html' %}
     
     {% block head %}
@@ -118,19 +122,19 @@ kemudian di bagian body juga sama, ketikan kode untuk inheritance sbb;
 
     {% endblock % }
 
-17. Pergi ke file app.py tambahkan kode 
+19. Pergi ke file app.py tambahkan kode 
     ....
     app = Flask(__name__)
     Scss(app)
     ...
 
-18. Melakukan konfigurasi SQLAlchemy, pergi ke file app.py
+20. Melakukan konfigurasi SQLAlchemy, pergi ke file app.py
     ...
     Scss(app)
     app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///database.db" <!-- nama database bisa di sesuaikan -->
     db = SQLAlchemy(app)
 
-19. Selanjutnya adalah membuat model
+21. Selanjutnya adalah membuat model
     ...
     db = SQLAlchemy(app)
 
@@ -177,6 +181,7 @@ def index():
 
 
 21. file: templates/index.html class content
+```
 <!-- Sebelum  -->
         <div class="content">
             <h1>Task Smash 2.0</h1>
@@ -232,7 +237,7 @@ def index():
                 <input type="submit" value="Add Task" id="btn_add">
             </form>
         </div>
-
+```
 22. file app.py
 Menambahkan fitur delete 
     @app.route('/delete/<int:id>')
@@ -262,6 +267,7 @@ Menambahkan fitur edit
             return render_template('edit.html',task=task)
 24. Buat file edit.html di folder templates
 isi dengan code :
+```
     {% extends 'base.html' %}
 
     <!-- This is head content -->
@@ -280,9 +286,9 @@ isi dengan code :
             <input type="submit" value="Update">
         </form>
     </div>
-
-25. Gunakan Saas untuk mempercantik halaman website
-26. Untuk mendeploy aplikasi, pergi ke file app.py ubah kode 
+```
+26. Gunakan Saas untuk mempercantik halaman website
+27. Untuk mendeploy aplikasi, pergi ke file app.py ubah kode 
 
     ....
     if __name__ == '__main__':
@@ -313,7 +319,7 @@ isi dengan code :
     with app.app_context():
         db.create_all()
 
-27. Upload folder proyek ini ke github dengan cara
+28. Upload folder proyek ini ke github dengan cara
  - install git pada folder proyek : git init
  - tambahkan semua file ke git : git add .
  - commit perubahan : git commit -m "First commit - Flask To Do List App"
